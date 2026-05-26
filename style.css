@@ -12,6 +12,11 @@ padding: 20px;
   --base-variant: #999;
   --text-color: black;
 --primary-color: rgb(132, 114, 235);
+--watchlist-color:rgb(74, 114, 245);
+--panel-color:rgb(255, 166, 0);
+
+
+
 }
 
 .trybciemny {
@@ -38,8 +43,7 @@ button {
   color: var(--text-color);
   border: none;
   border-radius:  12px;
-     width: 80%;
-    max-width: 300px;
+   
 
 }
 button:hover {
@@ -141,4 +145,134 @@ select:hover {
   font-size: 14px;
   opacity: 0.7;
   margin: 5px 0;
+}
+
+#watchlist-btn{
+  position: fixed;
+
+  top: 20px;
+  right: 90px;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  background: var(--base-variant);
+  color: var(--watchlist-color);
+
+  z-index: 1000;
+  margin: 0;
+
+  padding: 0;
+
+}
+
+
+
+
+#watchlista-panel{
+  position: fixed;
+
+  top: 0;
+  right: -400px;
+
+  width: 350px;
+  height: 80vh;
+
+  background: var(--base-color);
+
+  transition: 0.3s;
+
+  padding: 20px;
+
+  overflow-y: auto;
+
+  box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+
+  z-index: 2000;
+ 
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction:column;
+
+}
+#watchlista-panel.otwarte{
+  right: 0;
+}
+#watchlista-header{
+  position: sticky;
+  top: 0;
+
+  background: var(--panel-color);
+  padding: 10px 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+#zamknij-watchliste {
+ width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+
+
+#dodaj-watchlist {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+   background: var(--watchlist-color);
+}
+
+
+
+.watch-film {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.watch-film img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.losuj-btn{
+  width: 80%;
+  max-width: 300px;
+}
+button {
+  transition: 0.2s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+#dodaj-watchlist.disabled {
+  background: gray;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

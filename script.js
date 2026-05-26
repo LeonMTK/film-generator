@@ -245,6 +245,83 @@ rok: "2024" ,
     rok: "1994",
     plakat: "https://fwcdn.pl/fpo/36/90/3690/6956720_1.3.jpg"
   },
+  {
+  tytul: "Skazani na Shawshank",
+  opis: "Niesłusznie skazany bankier zaprzyjaźnia się z innym więźniem podczas wieloletniego pobytu w Shawshank.",
+  gatunek: "dramat",
+  rok: "1994",
+  plakat: "https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"
+},
+{
+  tytul: "Zielona mila",
+  opis: "Strażnik więzienny poznaje niezwykłego więźnia posiadającego tajemnicze moce.",
+  gatunek: "dramat",
+  rok: "1999",
+  plakat: "https://image.tmdb.org/t/p/w500/velWPhVMQeQKcxggNEU8YmIo52R.jpg"
+},
+{
+  tytul: "Forrest Gump",
+  opis: "Prostoduszny Forrest przypadkiem uczestniczy w najważniejszych wydarzeniach XX wieku.",
+  gatunek: "dramat",
+  rok: "1994",
+  plakat: "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg"
+},
+{
+  tytul: "Parasite",
+  opis: "Uboga rodzina zaczyna pracować dla bogatego domu, ukrywając swoje prawdziwe relacje.",
+  gatunek: "dramat",
+  rok: "2019",
+  plakat: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"
+},
+{
+  tytul: "Ojciec chrzestny",
+  opis: "Historia potężnej rodziny mafijnej walczącej o wpływy i władzę.",
+  gatunek: "dramat",
+  rok: "1972",
+  plakat: "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+},
+{
+  tytul: "Pianista",
+  opis: "Żydowski pianista próbuje przetrwać w okupowanej Warszawie podczas II wojny światowej.",
+  gatunek: "dramat",
+  rok: "2002",
+  plakat: "https://image.tmdb.org/t/p/w500/2hFvxCCWrTmCYwfy7yum0GKRi3Y.jpg",
+},
+{
+  tytul: "Fight Club",
+  opis: "Zmęczony życiem mężczyzna zakłada nielegalny klub walki z charyzmatycznym Tylerem Durdenem.",
+  gatunek: "dramat",
+  rok: "1999",
+  plakat: "https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg"
+},
+{
+  tytul: "Joker",
+  opis: "Samotny komik stopniowo popada w szaleństwo i staje się symbolem chaosu.",
+  gatunek: "dramat",
+  rok: "2019",
+  plakat: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"
+},
+{
+  tytul: "Requiem dla snu",
+  opis: "Czworo ludzi wpada w spiralę uzależnienia i życiowego upadku.",
+  gatunek: "dramat",
+  rok: "2000",
+  plakat: "https://image.tmdb.org/t/p/w500/nOd6vjEmzCT0k4VYqsA2hwyi87C.jpg"
+},
+{
+  tytul: "Manchester by the Sea",
+  opis: "Mężczyzna wraca do rodzinnego miasta po śmierci brata i musi zmierzyć się z przeszłością.",
+  gatunek: "dramat",
+  rok: "2016",
+  plakat: "https://fwcdn.pl/fpo/61/82/736182/7773796_2.3.jpg"
+},
+{
+  tytul: "Moonlight",
+  opis: "Historia dorastania chłopca próbującego odnaleźć własną tożsamość.",
+  gatunek: "dramat",
+  rok: "2016",
+  plakat: "https://assets.upflix.pl/media/plakat/2016/moonlight__300_427.jpg"
+},
  ];
 
 function losujFilm() {
@@ -267,12 +344,133 @@ function losujFilm() {
   document.getElementById("opis").innerText = film.opis;
   document.getElementById("plakat").src = film.plakat;
 
-  // rok (jeśli masz w HTML element)
+  
   if (document.getElementById("rok")) {
     document.getElementById("rok").innerText = "Rok: " + film.rok;
+    
+  }
+  
+ const btn = document.getElementById("dodaj-watchlist");
+btn.style.display = "flex";
+btn.classList.remove("disabled");
+  
+ aktualnyFilm = film;
+ustawPrzyciskWatchlist();
+
+}
+function ustawPrzyciskWatchlist() {
+  const btn = document.getElementById("dodaj-watchlist");
+
+  if (!aktualnyFilm) {
+    btn.classList.add("disabled");
+  } else {
+    btn.classList.remove("disabled");
   }
 }
+
+
 
 document.getElementById("theme-switch").addEventListener("click", () => {
   document.body.classList.toggle("trybciemny");
 });
+let aktualnyFilm = null;
+
+
+
+const panel = document.getElementById("watchlista-panel");
+const header = document.getElementById("watchlista-header");
+
+panel.addEventListener("scroll", () => {
+  let scroll = panel.scrollTop;
+
+  let opacity = 1 - scroll / 120;
+
+  if (opacity < 0) opacity = 0;
+  if (opacity > 1) opacity = 1;
+
+  header.style.opacity = opacity;
+  header.style.transform = `translateY(${scroll * -0.2}px)`;
+});
+let lastScroll = 0;
+
+window.addEventListener("scroll", () => {
+  const currentScroll = window.scrollY;
+
+  if (currentScroll > lastScroll) {
+    panel.style.transform = "translateX(100%)";
+  } else {
+    panel.style.transform = "translateX(0)";
+  }
+  lastScroll = currentScroll;
+});
+
+document
+.getElementById("watchlist-btn")
+.addEventListener("click", () => {
+
+  panel.classList.add("otwarte");
+
+  pokazWatchliste();
+  
+
+});
+
+
+
+
+document
+.getElementById("zamknij-watchliste")
+.addEventListener("click", () => {
+
+  panel.classList.remove("otwarte");
+
+});
+let watchlista = JSON.parse(localStorage.getItem("watchlista")) || [];
+
+document.getElementById("dodaj-watchlist").addEventListener("click", () => {
+  if (!aktualnyFilm) return;
+
+  const juzJest = watchlista.some(
+    film => film.tytul === aktualnyFilm.tytul
+  );
+
+  if (juzJest) {
+    alert("Ten film już jest w watchliście!");
+    return;
+  }
+
+  watchlista.push(aktualnyFilm);
+  localStorage.setItem("watchlista", JSON.stringify(watchlista));
+
+  pokazWatchliste();
+});
+function pokazWatchliste() {
+  const kontener = document.getElementById("watchlista");
+  kontener.innerHTML = "";
+
+  watchlista.forEach((film, index) => {
+    kontener.innerHTML += `
+      <div class="watch-film">
+        <img src="${film.plakat}">
+        <div>
+          <h4>${film.tytul}</h4>
+          <p>${film.rok}</p>
+          <button onclick="usunZWatchlisty(${index})">Usuń</button>
+        </div>
+      </div>
+    `;
+  });
+}
+function usunZWatchlisty(index) {
+  watchlista.splice(index, 1);
+  localStorage.setItem("watchlista", JSON.stringify(watchlista));
+  pokazWatchliste();
+}
+
+const btn = document.getElementById("dodaj-watchlist");
+
+btn.addEventListener("click", () => {
+  if (!aktualnyFilm) return;
+  btn.classList.add("disabled");
+});
+
